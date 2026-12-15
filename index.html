@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta property="og:title" content="隆基绿能（601012.SH）储能业务深度调研看板｜全数据溯源版">
+<meta property="og:description" content="融合公司财报、机构研报、官网新闻与权威媒体，客观事实与分析推断严格分离，附全量原文链接。">
+<meta property="og:type" content="article">
+<title>隆基绿能（601012.SH）储能业务深度调研｜可分享版</title>
+<style>
+  :root {
+    --navy: #0F2C59;
+    --blue: #0284C7;
+    --red: #C00000;
+    --green: #166534;
+    --amber: #B45309;
+    --bg: #F8FAFC;
+    --card: #FFFFFF;
+    --text: #1E293B;
+    --muted: #64748B;
+    --border: #E2E8F0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--blue); text-decoration: none; font-weight: 600; word-break: break-all; }
+  a:hover { text-decoration: underline; }
+
+  .header {
+    background: linear-gradient(135deg, #0F2C59 0%, #1E3A8A 100%);
+    color: #fff;
+    padding: 22px 24px 18px;
+    border-bottom: 4px solid var(--red);
+  }
+  .header-inner { max-width: 1280px; margin: 0 auto; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 14px; }
+  .header h1 { font-size: 21px; font-weight: 700; margin-bottom: 6px; }
+  .header .sub { font-size: 12.5px; color: #CBD5E1; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+  .share-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .share-btn {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.32);
+    color: #fff;
+    padding: 7px 13px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .share-btn:hover { background: rgba(255,255,255,0.25); }
+  .share-btn.primary { background: var(--red); border-color: var(--red); }
+  .share-btn.primary:hover { background: #990000; }
+
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    background: #0F2C59; color: #fff; padding: 10px 20px; border-radius: 8px;
+    font-size: 13px; font-weight: 600; box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    z-index: 9999; display: none;
+  }
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 44, 89, 0.55);
+    display: none; align-items: center; justify-content: center; z-index: 9998; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: #fff; border-radius: 12px; max-width: 520px; width: 100%;
+    padding: 20px 22px; box-shadow: 0 12px 32px rgba(0,0,0,0.22);
+    border-top: 4px solid #00D6B9;
+  }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .modal-head h3 { font-size: 16px; color: var(--navy); }
+  .modal-close { background: none; border: none; font-size: 20px; cursor: pointer; color: var(--muted); }
+  .form-field { margin-bottom: 11px; }
+  .form-field label { display: block; font-size: 12px; font-weight: 600; color: var(--navy); margin-bottom: 4px; }
+  .form-field input {
+    width: 100%; padding: 8px 10px; border: 1px solid var(--border);
+    border-radius: 6px; font-size: 12.5px;
+  }
+  .modal-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .btn-feishu {
+    background: #00B96B; color: #fff; border: none; padding: 9px 15px;
+    border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .btn-feishu:hover { background: #009956; }
+  .btn-secondary {
+    background: #F1F5F9; color: var(--navy); border: 1px solid var(--border);
+    padding: 9px 14px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+
+  .badge { display: inline-block; padding: 2px 7px; border-radius: 4px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+  .b-fact { background: #DCFCE7; color: var(--green); border: 1px solid #86EFAC; }
+  .b-inf { background: #FEF3C7; color: var(--amber); border: 1px solid #FCD34D; }
+  .b-fin { background: #DBEAFE; color: #1E40AF; }
+  .b-res { background: #FCE7F3; color: #9D174D; }
+  .b-off { background: #D1FAE5; color: #065F46; }
+  .b-med { background: #FFEDD5; color: #9A3412; }
+
+  .container { max-width: 1280px; margin: 0 auto; padding: 18px 18px 48px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .kpi-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 14px 16px; box-shadow: 0 1px 3px rgba(15,44,89,0.05);
+  }
+  .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 5px; display: flex; justify-content: space-between; gap: 6px; }
+  .kpi-val { font-size: 20px; font-weight: 700; color: var(--red); margin-bottom: 4px; }
+  .kpi-desc { font-size: 12px; color: #475569; }
+  .kpi-src { font-size: 11px; color: var(--muted); margin-top: 7px; border-top: 1px dashed var(--border); padding-top: 5px; }
+
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; border-bottom: 2px solid var(--border); padding-bottom: 10px; }
+  .tab-btn {
+    background: #fff; border: 1px solid var(--border); color: var(--text);
+    padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  body.expand-all .panel { display: block !important; margin-bottom: 20px; }
+  body.expand-all .tabs { display: none; }
+
+  .section-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 16px 18px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .section-title {
+    font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 12px;
+    padding-left: 10px; border-left: 4px solid var(--red);
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+  }
+
+  .inf-box {
+    background: #FFFBEB; border: 1px solid #FDE68A; border-left: 4px solid var(--amber);
+    border-radius: 8px; padding: 13px 16px; margin-bottom: 12px; font-size: 13px;
+  }
+  .inf-box ul { padding-left: 18px; margin-top: 6px; }
+  .inf-box li { margin-bottom: 5px; }
+
+  .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.8px; margin-top: 6px; min-width: 620px; }
+  th { background: var(--navy); color: #fff; text-align: left; padding: 9px 11px; font-weight: 600; }
+  td { padding: 9px 11px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:nth-child(even) td { background: #F8FAFC; }
+  .red-bold { color: var(--red); font-weight: 700; }
+  .navy-bold { color: var(--navy); font-weight: 700; }
+
+  .chart-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px; }
+  @media (max-width: 860px) {
+    .chart-grid { grid-template-columns: 1fr; }
+    .header h1 { font-size: 18px; }
+  }
+  .chart-box { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
+  .chart-title { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 8px; text-align: center; }
+  .chart-note { font-size: 11px; color: var(--muted); text-align: center; margin-top: 6px; }
+
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .filter-btn {
+    padding: 4px 11px; border-radius: 20px; border: 1px solid var(--border);
+    background: #fff; font-size: 12px; cursor: pointer; font-weight: 600; color: var(--muted);
+  }
+  .filter-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .search-input { padding: 6px 11px; border: 1px solid var(--border); border-radius: 6px; font-size: 12.5px; width: 240px; max-width: 100%; }
+
+  .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 800px) { .calc-grid { grid-template-columns: 1fr; } }
+  .slider-group { margin-bottom: 12px; }
+  .slider-group label { display: flex; justify-content: space-between; font-size: 12.8px; font-weight: 600; margin-bottom: 3px; }
+  .slider-group input[type=range] { width: 100%; accent-color: var(--navy); }
+  .calc-result { background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 8px; padding: 14px; }
+  .calc-res-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed #FCD34D; font-size: 13px; }
+  .calc-res-row:last-child { border-bottom: none; }
+
+  @media print {
+    body { background: #fff; }
+    .share-toolbar, .tabs, .filter-bar, .search-input, input[type=range] { display: none !important; }
+    .panel { display: block !important; page-break-inside: avoid; }
+    .section-card, .kpi-card { box-shadow: none; break-inside: avoid; }
+    .header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<div id="toast" class="toast"></div>
+
+<div id="feishu-modal" class="modal-backdrop" onclick="if(event.target===this) closeFeishuModal()">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>🚀 一键分享到飞书</h3>
+      <button class="modal-close" onclick="closeFeishuModal()">×</button>
+    </div>
+    <div class="form-field">
+      <label>分享链接（自动识别当前网页；若本地打开则默认附带 Google Drive 链接，可替换为您的公网地址）</label>
+      <input type="text" id="fs-share-url" placeholder="https://...">
+    </div>
+    <div class="form-field">
+      <label>飞书群机器人 Webhook 地址（选填，用于直接推送卡片到群）</label>
+      <input type="text" id="fs-webhook" value="https://open.feishu.cn/open-apis/bot/v2/hook/deb05319-fed3-4695-a10e-3782b7105a67">
+    </div>
+    <div class="form-field">
+      <label>签名校验密匙（选填；出于安全考虑不会硬编码在分享文件中，仅在本地浏览器计算签名）</label>
+      <input type="password" id="fs-secret" placeholder="若机器人开启了签名校验，请在此输入密匙">
+    </div>
+    <div id="fs-status" style="font-size:12px; color:#475569; margin-top:4px;"></div>
+    <div class="modal-actions">
+      <button class="btn-feishu" onclick="sendToFeishuWebhook()">📤 直接推送到飞书群</button>
+      <button class="btn-secondary" onclick="copyFeishuMsg()">📋 复制带链接的飞书分享消息</button>
+    </div>
+  </div>
+</div>
+
+<div class="header">
+  <div class="header-inner">
+    <div>
+      <h1>隆基绿能（601012.SH）储能业务深度调研看板</h1>
+      <div class="sub">
+        <span>可分享全溯源版（2026年12月）</span>
+        <span class="badge b-fact">客观事实（附日期+原文链接）</span>
+        <span class="badge b-inf">分析推断（非事实结论）</span>
+      </div>
+    </div>
+    <div class="share-toolbar">
+      <button class="share-btn" style="background:#00B96B; border-color:#00B96B;" onclick="openFeishuModal()">🚀 一键分享到飞书</button>
+      <button class="share-btn" id="btn-expand" onclick="toggleExpandAll()">📄 通览全部（长图模式）</button>
+      <button class="share-btn" onclick="copyShareSummary()">📋 复制群分享摘要</button>
+      <button class="share-btn primary" onclick="exportPDF()">🖨️ 导出 PDF 分享</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <!-- KPI Grid -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">2026Q1–Q3 营收 / 净利 <span class="badge b-fact">事实</span></div>
+      <div class="kpi-val">438.64亿 / -47.13亿</div>
+      <div class="kpi-desc">Q3单季净亏 <span class="red-bold">-10.29亿</span>（环比收窄 <span class="red-bold">41.66%</span>），经营现金流转正</div>
+      <div class="kpi-src">2026-10-31｜<a href="https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?stockid=601012&id=12683189" target="_blank">2026年三季报原文</a></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">H1末货币资金 / 负债率 <span class="badge b-fact">事实</span></div>
+      <div class="kpi-val">&gt;486亿 / 66.06%</div>
+      <div class="kpi-desc">2026Q1末现金类资产 <span class="red-bold">545.87亿</span>（联合资信）</div>
+      <div class="kpi-src">2026-08-31｜<a href="http://static.cninfo.com.cn/finalpage/2026-08-31/1225535067.PDF" target="_blank">2026半年报PDF</a></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">储能订单 / ENGIE签约 <span class="badge b-fact">事实</span></div>
+      <div class="kpi-val">&gt;3 GWh / 500MWh</div>
+      <div class="kpi-desc">10-16签约ENGIE <span class="red-bold">800MWp BC + 500MWh储能</span></div>
+      <div class="kpi-src">2026-10-18｜<a href="https://www.longi.com/cn/news/longi-engie/" target="_blank">隆基官网新闻</a></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">苏州智造基地产能 <span class="badge b-fact">事实</span></div>
+      <div class="kpi-val">31 → 50 GWh/年</div>
+      <div class="kpi-desc">总投资6.8亿，2026.10达31GWh，2027H1扩至50GWh</div>
+      <div class="kpi-src">2026-10-12｜<a href="http://www.xinhuanet.com/energy/20261012/2af54d0a47c545e3a59d1e3788f051e8/c.html" target="_blank">新华网原文</a></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">2027E 机构一致预期 <span class="badge b-inf">机构预测</span></div>
+      <div class="kpi-val">+18.79 亿元</div>
+      <div class="kpi-desc">华创目标价 <span class="red-bold">13.47元</span>（2028E 25xPE）</div>
+      <div class="kpi-src">2026-12-04｜<a href="https://www.china5e.com/news/news-1212887-1.html" target="_blank">华创研报</a> / <a href="http://basic.10jqka.com.cn/601012/worth.html" target="_blank">同花顺F10</a></div>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('tab-fin', this)">1. 财报事实与可视化</button>
+    <button class="tab-btn" onclick="switchTab('tab-news', this)">2. 官网×媒体时间轴</button>
+    <button class="tab-btn" onclick="switchTab('tab-res', this)">3. 机构预测与情景推演</button>
+    <button class="tab-btn" onclick="switchTab('tab-comp', this)">4. 供应链与竞品对标</button>
+    <button class="tab-btn" onclick="switchTab('tab-src', this)">5. 全量原文链接索引</button>
+  </div>
+
+  <!-- TAB 1 -->
+  <div id="tab-fin" class="panel active">
+    <div class="section-card">
+      <div class="section-title">【客观事实】隆基绿能 2025–2026Q3 财报核心数据 <span class="badge b-fact">公司定期报告</span></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>财务 / 经营指标</th><th>2025年全年</th><th>2026年H1</th><th>2026年前三季度</th><th>2026年Q3单季</th><th>原文链接与日期</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="navy-bold">营业收入（亿元）</td><td>703.47 (-14.82%)</td><td>270.45 (-18%)</td><td>438.64 (-13.85%)</td><td class="red-bold">168.19 (环比+6.0%)</td><td><a href="https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?stockid=601012&id=12683189" target="_blank">2026三季报</a> (2026-10-31)</td></tr>
+            <tr><td class="navy-bold">归母净利润（亿元）</td><td class="red-bold">-64.20</td><td>-36.84</td><td>-47.13 (-38.48%)</td><td class="red-bold">-10.29 (收窄41.66%)</td><td><a href="https://www.cls.cn/detail/2521266" target="_blank">财联社解读</a> (2026-10-30)</td></tr>
+            <tr><td class="navy-bold">扣非归母净利润（亿元）</td><td>—</td><td>预告 -37~-42</td><td>-55.33</td><td class="red-bold">-15.00 (减亏20.9%)</td><td><a href="https://www.china5e.com/news/news-1211712-1.html" target="_blank">华安证券</a> (2026-11-11)</td></tr>
+            <tr><td class="navy-bold">综合毛利率（%）</td><td>0.81%</td><td>—</td><td>逐季改善</td><td class="red-bold">5.80% (环比+2.67pct)</td><td><a href="https://www.china5e.com/news/news-1212887-1.html" target="_blank">华创证券</a> (2026-12-04)</td></tr>
+            <tr><td class="navy-bold">BC组件销量（GW）</td><td>22.87 GW</td><td>同比 +125%</td><td class="red-bold">31.64 GW (占比&gt;65%)</td><td class="red-bold">BC毛利率较H1 +6.27pct</td><td><a href="https://www.longi.com/cn/news/global-shipments-2026-q3/" target="_blank">隆基官网</a> (2026-11-25)</td></tr>
+            <tr><td class="navy-bold">现金与资产负债率</td><td>—</td><td class="red-bold">货币资金&gt;486亿 / 66.06%</td><td>Q1末现金类545.87亿</td><td class="red-bold">单季经营现金流转正</td><td><a href="http://static.cninfo.com.cn/finalpage/2026-08-31/1225535067.PDF" target="_blank">2026半年报</a> (2026-08-31)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="chart-grid">
+        <div class="chart-box">
+          <div class="chart-title">隆基绿能营业收入与归母净利润（亿元，事实数据）</div>
+          <svg viewBox="0 0 460 220" width="100%" height="220">
+            <line x1="45" y1="130" x2="440" y2="130" stroke="#64748B" stroke-width="1"/>
+            <rect x="65" y="35" width="32" height="95" fill="#0F2C59" rx="2"/>
+            <text x="81" y="29" font-size="10" font-weight="bold" fill="#0F2C59" text-anchor="middle">703.5</text>
+            <rect x="99" y="130" width="32" height="55" fill="#C00000" rx="2"/>
+            <text x="115" y="197" font-size="10" font-weight="bold" fill="#C00000" text-anchor="middle">-64.2</text>
+            <text x="98" y="213" font-size="10.5" fill="#334155" text-anchor="middle">2025全年</text>
+
+            <rect x="165" y="93" width="32" height="37" fill="#0F2C59" rx="2"/>
+            <text x="181" y="87" font-size="10" font-weight="bold" fill="#0F2C59" text-anchor="middle">270.5</text>
+            <rect x="199" y="130" width="32" height="32" fill="#C00000" rx="2"/>
+            <text x="215" y="174" font-size="10" font-weight="bold" fill="#C00000" text-anchor="middle">-36.8</text>
+            <text x="198" y="213" font-size="10.5" fill="#334155" text-anchor="middle">2026H1</text>
+
+            <rect x="265" y="70" width="32" height="60" fill="#0F2C59" rx="2"/>
+            <text x="281" y="64" font-size="10" font-weight="bold" fill="#0F2C59" text-anchor="middle">438.6</text>
+            <rect x="299" y="130" width="32" height="40" fill="#C00000" rx="2"/>
+            <text x="315" y="182" font-size="10" font-weight="bold" fill="#C00000" text-anchor="middle">-47.1</text>
+            <text x="298" y="213" font-size="10.5" fill="#334155" text-anchor="middle">2026Q1-Q3</text>
+
+            <rect x="365" y="107" width="32" height="23" fill="#0284C7" rx="2"/>
+            <text x="381" y="101" font-size="10" font-weight="bold" fill="#0284C7" text-anchor="middle">168.2</text>
+            <rect x="399" y="130" width="32" height="10" fill="#C00000" rx="2"/>
+            <text x="415" y="152" font-size="10" font-weight="bold" fill="#C00000" text-anchor="middle">-10.3</text>
+            <text x="398" y="213" font-size="10.5" fill="#334155" text-anchor="middle">2026Q3单季</text>
+
+            <rect x="55" y="8" width="10" height="10" fill="#0F2C59"/>
+            <text x="70" y="17" font-size="10" fill="#334155">营业收入(亿元)</text>
+            <rect x="160" y="8" width="10" height="10" fill="#C00000"/>
+            <text x="175" y="17" font-size="10" fill="#334155">归母净利润(亿元)</text>
+          </svg>
+          <div class="chart-note">出处：隆基2025年报、2026半年报、2026三季报</div>
+        </div>
+
+        <div class="chart-box">
+          <div class="chart-title">隆基BC组件出货量（GW，2023–2026E）</div>
+          <svg viewBox="0 0 460 220" width="100%" height="220">
+            <line x1="40" y1="180" x2="440" y2="180" stroke="#CBD5E1" stroke-width="1"/>
+            <rect x="60" y="163" width="44" height="17" fill="#94A3B8" rx="3"/>
+            <text x="82" y="157" font-size="10.5" font-weight="bold" fill="#334155" text-anchor="middle">6.0 GW</text>
+            <text x="82" y="198" font-size="10.5" fill="#334155" text-anchor="middle">2023</text>
+
+            <rect x="138" y="132" width="44" height="48" fill="#64748B" rx="3"/>
+            <text x="160" y="126" font-size="10.5" font-weight="bold" fill="#334155" text-anchor="middle">17.0 GW</text>
+            <text x="160" y="198" font-size="10.5" fill="#334155" text-anchor="middle">2024</text>
+
+            <rect x="216" y="116" width="44" height="64" fill="#0284C7" rx="3"/>
+            <text x="238" y="110" font-size="10.5" font-weight="bold" fill="#0284C7" text-anchor="middle">22.87 GW</text>
+            <text x="238" y="198" font-size="10.5" fill="#334155" text-anchor="middle">2025</text>
+
+            <rect x="294" y="91" width="44" height="89" fill="#0F2C59" rx="3"/>
+            <text x="316" y="85" font-size="10.5" font-weight="bold" fill="#0F2C59" text-anchor="middle">31.64 GW</text>
+            <text x="316" y="198" font-size="10.5" fill="#334155" text-anchor="middle">2026Q1-Q3</text>
+
+            <rect x="372" y="40" width="44" height="140" fill="#C00000" rx="3"/>
+            <text x="394" y="34" font-size="10.5" font-weight="bold" fill="#C00000" text-anchor="middle">&gt;50 GW(预计)</text>
+            <text x="394" y="198" font-size="10.5" fill="#334155" text-anchor="middle">2026E</text>
+          </svg>
+          <div class="chart-note">出处：2026 SNEC官方披露(2026-06-04)、2026三季报(2026-10-31)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="inf-box">
+      <strong>【分析推断】（非既定结论）：</strong>
+      <ul>
+        <li>基于2026H1末超486亿元货币资金及Q3经营性现金流转正的事实，可推断隆基短期流动性安全垫充足，能支撑苏州基地（6.8亿元投资）与海外服务网点建设；</li>
+        <li>2026Q1–Q3组件出货48.61GW（重返全球第一）且BC占比超65%，推断其具备通过光伏组件大客户入口“低成本捆绑导入储能”的渠道优势，但储能尚未在财报中单拆列示，短期业绩贡献仍待验证。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- TAB 2 -->
+  <div id="tab-news" class="panel">
+    <div class="section-card">
+      <div class="section-title">
+        <span>【客观事实】官网新闻 × 权威媒体时间轴（全附原文链接）</span>
+        <div class="filter-bar">
+          <button class="filter-btn active" onclick="filterNews('all', this)">全部</button>
+          <button class="filter-btn" onclick="filterNews('official', this)">官网新闻</button>
+          <button class="filter-btn" onclick="filterNews('media', this)">权威媒体/公众号</button>
+          <button class="filter-btn" onclick="filterNews('filing', this)">财报/公告</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="news-table">
+          <thead><tr><th style="width:105px;">发布日期</th><th style="width:110px;">信源类型</th><th>客观事实描述</th><th style="width:140px;">原文链接</th></tr></thead>
+          <tbody>
+            <tr data-cat="media"><td>2025-11-14</td><td><span class="badge b-med">媒体报道</span></td><td>陕西市场监管局公示：隆基拟通过股权收购+增资+表决权委托取得精控能源约 <span class="red-bold">61.9998%</span> 表决权</td><td><a href="https://www.cls.cn/detail/2200501" target="_blank">财联社原文</a></td></tr>
+            <tr data-cat="official"><td>2026-04-01</td><td><span class="badge b-off">官网新闻</span></td><td>发布“全栈隆基 LONGi ONE”战略及“2830规划”（2028年底前建30个本地服务中心），推出OneBank/OneMatrix/Hi-MO One</td><td><a href="https://www.longi.com/cn/news/energy-storage-launch/" target="_blank">隆基官网原文</a></td></tr>
+            <tr data-cat="media"><td>2026-04-02</td><td><span class="badge b-med">媒体专访</span></td><td>隆基精控总经理佘海峰表示：统一为“隆基”品牌，短期不做电芯，PCS至第三代，预计2027–2028年进入稳定收益期</td><td><a href="https://m.cls.cn/detail/2334319" target="_blank">财联社电报</a></td></tr>
+            <tr data-cat="official"><td>2026-04-07</td><td><span class="badge b-off">官网新闻</span></td><td>隆基绿能与中天科技签署 <span class="red-bold">1GWh</span> 储能战略合作协议</td><td><a href="https://www.longi.com/cn/news/ztt/" target="_blank">隆基官网原文</a></td></tr>
+            <tr data-cat="media"><td>2026-05-01</td><td><span class="badge b-med">媒体报道</span></td><td>业绩说明会上董事长钟宝申预计：<span class="red-bold">“五年后储能业务体量将接近光伏业务”</span></td><td><a href="http://m.eeo.com.cn/2026/0501/860448.shtml" target="_blank">经济观察网</a></td></tr>
+            <tr data-cat="media"><td>2026-06-04</td><td><span class="badge b-med">SNEC实录</span></td><td>李振国称未来十年让光储成主力电源；马德里落地首个海外服务中心；BC至2026年底累计出货预计近100GW</td><td><a href="https://ipotisedge.com/xwdt/Info/11663" target="_blank">SNEC实录原文</a></td></tr>
+            <tr data-cat="filing"><td>2026-08-31</td><td><span class="badge b-fin">公司财报</span></td><td>2026半年报披露货币资金超486亿、设立“源储未来(东方)新能源”；上半年储能签单超3GWh</td><td><a href="http://static.cninfo.com.cn/finalpage/2026-08-31/1225535067.PDF" target="_blank">2026半年报PDF</a></td></tr>
+            <tr data-cat="official"><td>2026-10-12</td><td><span class="badge b-off">官网/新华网</span></td><td>苏州基地（10月9日启用，总投资6.8亿元）大储产线2026.10达 <span class="red-bold">31GWh/年</span>，2027H1扩至 <span class="red-bold">50GWh/年</span></td><td><a href="http://www.xinhuanet.com/energy/20261012/2af54d0a47c545e3a59d1e3788f051e8/c.html" target="_blank">新华网原文</a></td></tr>
+            <tr data-cat="official"><td>2026-10-18</td><td><span class="badge b-off">官网新闻</span></td><td>10月16日与法国ENGIE签署框架协议，供应 <span class="red-bold">800MWp BC组件 + 500MWh储能</span>（AC侧RTE 93.5%）</td><td><a href="https://www.longi.com/cn/news/longi-engie/" target="_blank">隆基官网原文</a></td></tr>
+            <tr data-cat="official"><td>2026-11-02</td><td><span class="badge b-off">官网新闻</span></td><td>10月30日BNEF发布2026Q4榜单，隆基储能第十次入选 Tier 1 全球一级储能厂商</td><td><a href="https://www.longi.com/cn/news/bnef-tier1-energy-storage-2026-q4/" target="_blank">隆基官网原文</a></td></tr>
+            <tr data-cat="media"><td>2026-11-13</td><td><span class="badge b-med">媒体报道</span></td><td>新浪财经/中新经纬披露副总裁张海濛、电力运营中心总经理廖宇（11月转任原力能源）、李绍唐离职，生物质制甲醇取消</td><td><a href="https://finance.sina.cn/chanjing/gsxw/2026-11-13/detail-iniyqwtt0889847.d.html?vt=4" target="_blank">新浪财经原文</a></td></tr>
+            <tr data-cat="official"><td>2026-11-19</td><td><span class="badge b-off">官网新闻</span></td><td>COP31期间愿景升级为<span class="red-bold">“成为全球领先的光储科技公司”</span>，聚焦AIDC算电协同</td><td><a href="https://www.longi.com/cn/news/longi-new-vision/" target="_blank">隆基官网原文</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3 -->
+  <div id="tab-res" class="panel">
+    <div class="section-card">
+      <div class="section-title">【机构预测】卖方研报观点与 2026–2028E 盈利预测（注意：预测非事实） <span class="badge b-res">机构研报</span></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>研究机构</th><th>日期 / 研究员</th><th>评级与目标价</th><th>2026–2028E 归母净利预测（亿元）</th><th>原文链接</th></tr></thead>
+          <tbody>
+            <tr><td class="navy-bold">华创证券</td><td>2026-12-04<br>张一弛/尹森/顾真</td><td>推荐 / 目标价13.47元</td><td>-53.90 / <span class="red-bold">13.34</span> / <span class="red-bold">40.84</span></td><td><a href="https://www.china5e.com/news/news-1212887-1.html" target="_blank">研报原文</a></td></tr>
+            <tr><td class="navy-bold">华安证券</td><td>2026-11-11<br>张志邦/张欣</td><td>买入 / 28年PE 19X</td><td>-59.0 / -1.0 / <span class="red-bold">47.0</span></td><td><a href="https://www.china5e.com/news/news-1211712-1.html" target="_blank">研报原文</a></td></tr>
+            <tr><td class="navy-bold">东吴证券</td><td>2026-12-07<br>电新团队</td><td>重点推荐</td><td>看好BC 26年上量+收购精控布局大储第二曲线</td><td><a href="https://finance.ifeng.com/c/8yfYIDepAoa" target="_blank">凤凰网摘要</a></td></tr>
+            <tr><td class="navy-bold">同花顺一致预期</td><td>10家机构均值</td><td>EPS: -0.73/0.25/0.64</td><td>-55.62 / <span class="red-bold">18.79</span> / <span class="red-bold">48.83</span></td><td><a href="http://basic.10jqka.com.cn/601012/worth.html" target="_blank">同花顺F10</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="chart-grid">
+        <div class="chart-box">
+          <div class="chart-title">隆基精控历史交付与苏州基地产能规划（GWh）</div>
+          <svg viewBox="0 0 440 200" width="100%" height="200">
+            <line x1="40" y1="165" x2="410" y2="165" stroke="#CBD5E1" stroke-width="1"/>
+            <rect x="75" y="132" width="56" height="33" fill="#64748B" rx="3"/>
+            <text x="103" y="126" font-size="11" font-weight="bold" fill="#334155" text-anchor="middle">13 GWh</text>
+            <text x="103" y="183" font-size="10.5" fill="#334155" text-anchor="middle">精控历史并网</text>
+
+            <rect x="192" y="87" width="56" height="78" fill="#0284C7" rx="3"/>
+            <text x="220" y="81" font-size="11" font-weight="bold" fill="#0284C7" text-anchor="middle">31 GWh/年</text>
+            <text x="220" y="183" font-size="10.5" fill="#334155" text-anchor="middle">2026.10 苏州一期</text>
+
+            <rect x="309" y="40" width="56" height="125" fill="#C00000" rx="3"/>
+            <text x="337" y="34" font-size="11" font-weight="bold" fill="#C00000" text-anchor="middle">50 GWh/年</text>
+            <text x="337" y="183" font-size="10.5" fill="#334155" text-anchor="middle">2027H1 苏州扩产</text>
+          </svg>
+          <div class="chart-note">出处：财联社(2026-04-02)、新华网(2026-10-12)</div>
+        </div>
+
+        <div class="chart-box">
+          <div class="chart-title">卖方机构 2026–2028E 归母净利润预测（亿元）</div>
+          <svg viewBox="0 0 440 200" width="100%" height="200">
+            <line x1="40" y1="105" x2="410" y2="105" stroke="#64748B" stroke-width="1"/>
+            <rect x="65" y="105" width="22" height="54" fill="#0284C7"/>
+            <rect x="89" y="105" width="22" height="59" fill="#64748B"/>
+            <rect x="113" y="105" width="22" height="56" fill="#C00000"/>
+            <text x="100" y="180" font-size="10" fill="#C00000" font-weight="bold" text-anchor="middle">-53.9~-59.0</text>
+            <text x="100" y="194" font-size="10.5" fill="#334155" text-anchor="middle">2026E</text>
+
+            <rect x="190" y="91" width="22" height="14" fill="#0284C7"/>
+            <rect x="214" y="105" width="22" height="3" fill="#64748B"/>
+            <rect x="238" y="86" width="22" height="19" fill="#C00000"/>
+            <text x="225" y="79" font-size="10" fill="#0F2C59" font-weight="bold" text-anchor="middle">+13.3 / -1 / +18.8</text>
+            <text x="225" y="194" font-size="10.5" fill="#334155" text-anchor="middle">2027E</text>
+
+            <rect x="315" y="64" width="22" height="41" fill="#0284C7"/>
+            <rect x="339" y="58" width="22" height="47" fill="#64748B"/>
+            <rect x="363" y="56" width="22" height="49" fill="#C00000"/>
+            <text x="350" y="49" font-size="10" fill="#C00000" font-weight="bold" text-anchor="middle">40.8 / 47.0 / 48.8</text>
+            <text x="350" y="194" font-size="10.5" fill="#334155" text-anchor="middle">2028E</text>
+
+            <rect x="50" y="8" width="10" height="10" fill="#0284C7"/><text x="64" y="17" font-size="9.5" fill="#334155">华创</text>
+            <rect x="110" y="8" width="10" height="10" fill="#64748B"/><text x="124" y="17" font-size="9.5" fill="#334155">华安</text>
+            <rect x="170" y="8" width="10" height="10" fill="#C00000"/><text x="184" y="17" font-size="9.5" fill="#334155">10家一致预期</text>
+          </svg>
+          <div class="chart-note">出处：华创证券(12-04)、华安证券(11-11)、同花顺F10</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-title">【情景假设推演】储能业务营收敏感性测算器 <span class="badge b-inf">非事实·交互推演</span></div>
+      <div class="calc-grid">
+        <div>
+          <div class="slider-group">
+            <label><span>假设出货量 (GWh)</span><span id="lbl-gwh" class="red-bold">10.0 GWh</span></label>
+            <input type="range" id="rng-gwh" min="3" max="35" step="1" value="10" oninput="calcESS()">
+          </div>
+          <div class="slider-group">
+            <label><span>假设系统单价 (元/Wh)</span><span id="lbl-price" class="red-bold">0.65 元/Wh</span></label>
+            <input type="range" id="rng-price" min="0.45" max="1.00" step="0.01" value="0.65" oninput="calcESS()">
+          </div>
+          <div class="slider-group">
+            <label><span>假设综合毛利率 (%)</span><span id="lbl-gm" class="red-bold">15.0 %</span></label>
+            <input type="range" id="rng-gm" min="8" max="25" step="0.5" value="15" oninput="calcESS()">
+          </div>
+          <p style="font-size:11.5px; color:var(--muted);">注：此处参数为用户可调情景假设，仅用于理解量价弹性，不代表公司官方指引或既定事实。</p>
+        </div>
+        <div class="calc-result">
+          <div style="font-weight:700; color:var(--amber); margin-bottom:8px;">情景推演结果（供敏感性参考）</div>
+          <div class="calc-res-row"><span>对应储能营收规模：</span><span id="res-rev" class="red-bold">65.00 亿元</span></div>
+          <div class="calc-res-row"><span>对应储能毛利额：</span><span id="res-gp" class="red-bold">9.75 亿元</span></div>
+          <div class="calc-res-row"><span>对比2026Q1-Q3集团总营收(438.64亿)：</span><span id="res-pct" class="navy-bold">14.8 %</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 4 -->
+  <div id="tab-comp" class="panel">
+    <div class="section-card">
+      <div class="section-title">【客观事实】竞品公开参数对标（均附官网/手册链接） <span class="badge b-fact">客观事实</span></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>对比维度</th><th>隆基绿能 (LONGi)</th><th>阳光电源 (Sungrow)</th><th>天合储能 (Trina)</th><th>晶科储能 (Jinko)</th></tr></thead>
+          <tbody>
+            <tr><td class="navy-bold">旗舰产品</td><td>OneBank 2.0/3.0 & OneMatrix</td><td>PowerTitan 2.0 / 3.0</td><td>Elementa 金刚2 / 金刚3</td><td>蓝鲸 SunTera G2</td></tr>
+            <tr><td class="navy-bold">电芯策略</td><td class="red-bold">短期不做电芯，外采</td><td>参股/深度绑定头部厂</td><td>自产“天合芯”+外采</td><td>LFP 314Ah 外采为主</td></tr>
+            <tr><td class="navy-bold">公开参数</td><td>OneBank 3.0 AC侧RTE <span class="red-bold">93.5%</span>；在线率99.2%；iCCS预警&gt;3个月</td><td>DNV 1385℃极限燃烧25h43m零蔓延；循环效率+2%</td><td>金刚1液冷温差≤3℃；金刚3搭载587Ah电芯</td><td>5.01MWh；面积利用率+37%；整体效率&gt;94%</td></tr>
+            <tr><td class="navy-bold">原文出处</td><td><a href="https://www.longi.com/en/products/energy-storage/one-bank-v2/" target="_blank">LONGi英文官网</a></td><td><a href="https://cn.sungrowpower.com/bridge_story_details/91.html" target="_blank">阳光电源官网</a></td><td><a href="https://www.trinasolar.com/cn/elementa-series/" target="_blank">天合官网</a></td><td><a href="https://jinkosolarcdn.shwebspace.com/uploads/5.01MWh.pdf" target="_blank">晶科产品手册</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="chart-box" style="margin-top:14px;">
+        <div class="chart-title">已公开储能系统效率指标可视化对比（%，注：各家测试口径存在差异）</div>
+        <svg viewBox="0 0 600 135" width="100%" height="135">
+          <text x="165" y="30" font-size="11.5" fill="#1E293B" text-anchor="end">隆基 OneBank 3.0 (AC侧RTE)</text>
+          <rect x="175" y="16" width="330" height="20" fill="#C00000" rx="3"/>
+          <text x="513" y="30" font-size="11.5" font-weight="bold" fill="#C00000">93.5%</text>
+
+          <text x="165" y="68" font-size="11.5" fill="#1E293B" text-anchor="end">隆基 Hi-MO One (最大系统效率)</text>
+          <rect x="175" y="54" width="305" height="20" fill="#0284C7" rx="3"/>
+          <text x="488" y="68" font-size="11.5" font-weight="bold" fill="#0284C7">90.3%</text>
+
+          <text x="165" y="106" font-size="11.5" fill="#1E293B" text-anchor="end">晶科 SunTera G2 (整体效率)</text>
+          <rect x="175" y="92" width="336" height="20" fill="#64748B" rx="3"/>
+          <text x="519" y="106" font-size="11.5" font-weight="bold" fill="#334155">&gt;94.0%</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="inf-box">
+      <strong>【分析推断】供应链与组织风险推演：</strong>
+      <ul>
+        <li>国能信控 <a href="https://m.energytrend.cn/news/20261116-149249.html" target="_blank">2026-11-16公示0.38元/Wh</a> 电芯中标价说明上游电芯处于买方市场，推断隆基“不做电芯”短期内有利于避开重资产折旧，但长期供需反转时或面临电芯保供博弈；</li>
+        <li>2026-11-13 <a href="https://finance.sina.cn/chanjing/gsxw/2026-11-13/detail-iniyqwtt0889847.d.html?vt=4" target="_blank">新浪财经披露张海濛、廖宇离职</a>，推断隆基在行业寒冬下正在收缩非核心前沿探索、向硬件制造交付收敛，VPP电力运营推进节奏需持续跟踪。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- TAB 5 -->
+  <div id="tab-src" class="panel">
+    <div class="section-card">
+      <div class="section-title">
+        <span>全量权威原文链接索引（可直接点击核验）</span>
+        <input type="text" class="search-input" id="src-search" placeholder="搜索关键词（如：三季报、华创、ENGIE）..." oninput="filterSrc()">
+      </div>
+      <div class="table-wrap">
+        <table id="src-table">
+          <thead><tr><th style="width:105px;">类别</th><th>标题 / 内容</th><th style="width:130px;">发布机构</th><th style="width:100px;">发布日期</th><th style="width:95px;">原文链接</th></tr></thead>
+          <tbody>
+            <tr><td><span class="badge b-fin">公司财报</span></td><td>隆基绿能2025年年度报告（PDF）</td><td>上交所 / 巨潮</td><td>2026-04-28</td><td><a href="https://pdf.dfcfw.com/pdf/H2_AN202604281821711124_1.pdf" target="_blank">查看原文</a></td></tr>
+            <tr><td><span class="badge b-fin">公司财报</span></td><td>隆基绿能2026年半年度报告（PDF）</td><td>上交所 / 巨潮</td><td>2026-08-31</td><td><a href="http://static.cninfo.com.cn/finalpage/2026-08-31/1225535067.PDF" target="_blank">查看原文</a></td></tr>
+            <tr><td><span class="badge b-fin">公司财报</span></td><td>隆基绿能2026年第三季度报告</td><td>上交所 / 新浪财经</td><td>2026-10-31</td><td><a href="https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?stockid=601012&id=12683189" target="_blank">查看原文</a></td></tr>
+            <tr><td><span class="badge b-fin">评级报告</span></td><td>公开发行可转换公司债券2026年跟踪评级报告</td><td>联合资信</td><td>2026-06-26</td><td><a href="https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?stockid=601012&id=12417561" target="_blank">查看原文</a></td></tr>
+            <tr><td><span class="badge b-res">机构研报</span></td><td>隆基绿能(601012)2026年三季报点评</td><td>华创证券</td><td>2026-12-04</td><td><a href="https://www.china5e.com/news/news-1212887-1.html" target="_blank">查看原文</a></td></tr>
+            <tr><td><span class="badge b-res">机构研报</span></td><td>隆基绿能(601012)：BC销量持续提升 亏损环比收窄</td><td>华安证券</td><td>2026-11-11</td><td><a href="https://www.china5e.com/news/news-1211712-1.html" target="_blank">查看原文</a></td></tr>
+            <tr><td><span class="badge b-res">机构研报</span></td><td>东吴证券电新周报观点 / 同花顺10家机构一致预期</td><td>东吴 / 同花顺</td><td>2026-12-07</td><td><a href="http://basic.10jqka.com.cn/601012/worth.html" target="_blank">查看原文</a></td></tr>
+            <tr><td><span class="badge b-off">官网新闻</span></td><td>隆基发布“全栈隆基”光储融合战略（LONGi ONE）</td><td>隆基官网</td><td>2026-04-01</td><td><a href="https://www.longi.com/cn/news/energy-storage-launch/" target="_blank">查看原文</a></td></tr>
+            <tr><td><span class="badge b-off">官网新闻</span></td><td>隆基与中天科技签署1GWh储能战略合作</td><td>隆基官网</td><td>2026-04-07</td><td><a href="https://www.longi.com/cn/news/ztt/" target="_blank">查看原文</a></td></tr>
+            <tr><td><span class="badge b-off">官网/新华网</span></td><td>隆基精控苏州智能制造基地启用（31→50GWh）</td><td>新华网 / 官网</td><td>2026-10-12</td><td><a href="http://www.xinhuanet.com/energy/20261012/2af54d0a47c545e3a59d1e3788f051e8/c.html" target="_blank">查看原文</a></td></tr>
+            <tr><td><span class="badge b-off">官网新闻</span></td><td>隆基与ENGIE签署800MWp光伏及500MWh储能协议</td><td>隆基官网</td><td>2026-10-18</td><td><a href="https://www.longi.com/cn/news/longi-engie/" target="_blank">查看原文</a></td></tr>
+            <tr><td><span class="badge b-off">官网新闻</span></td><td>隆基新愿景：成为全球领先的光储科技公司（COP31）</td><td>隆基官网</td><td>2026-11-19</td><td><a href="https://www.longi.com/cn/news/longi-new-vision/" target="_blank">查看原文</a></td></tr>
+            <tr><td><span class="badge b-med">媒体报道</span></td><td>隆基拟取得精控能源61.9998%表决权 / 佘海峰专访</td><td>财联社</td><td>2026-04-02</td><td><a href="https://m.cls.cn/detail/2334319" target="_blank">查看原文</a></td></tr>
+            <tr><td><span class="badge b-med">媒体报道</span></td><td>钟宝申：五年后储能业务体量将接近光伏业务</td><td>经济观察网</td><td>2026-05-01</td><td><a href="http://m.eeo.com.cn/2026/0501/860448.shtml" target="_blank">查看原文</a></td></tr>
+            <tr><td><span class="badge b-med">媒体报道</span></td><td>隆基绿能多位管理层离职（张海濛、廖宇、李绍唐）</td><td>新浪财经</td><td>2026-11-13</td><td><a href="https://finance.sina.cn/chanjing/gsxw/2026-11-13/detail-iniyqwtt0889847.d.html?vt=4" target="_blank">查看原文</a></td></tr>
+            <tr><td><span class="badge b-med">集采招标</span></td><td>0.38元/Wh！宁德时代中标国能信控200MWh电芯框采</td><td>集邦新能源网</td><td>2026-11-16</td><td><a href="https://m.energytrend.cn/news/20261116-149249.html" target="_blank">查看原文</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.innerText = msg;
+  t.style.display = 'block';
+  setTimeout(() => { t.style.display = 'none'; }, 2800);
+}
+function switchTab(id, btn) {
+  document.body.classList.remove('expand-all');
+  document.getElementById('btn-expand').innerText = '📄 通览全部（长图模式）';
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+function toggleExpandAll() {
+  const expanded = document.body.classList.toggle('expand-all');
+  document.getElementById('btn-expand').innerText = expanded ? '📑 恢复分页视图' : '📄 通览全部（长图模式）';
+}
+function exportPDF() {
+  window.print();
+}
+function copyShareSummary() {
+  const txt = `【隆基绿能（601012.SH）储能业务调研摘要｜全数据溯源】
+1. 客观事实（财报）：2026Q1-Q3营收438.64亿元、归母净利-47.13亿元；Q3单季净亏-10.29亿元（环比收窄41.66%），经营现金流转正；H1末货币资金超486亿元，BC前三季度出货31.64GW（占比>65%）。（出处：2026半年报/三季报）
+2. 客观事实（储能）：控股精控能源61.9998%表决权更名隆基精控；苏州基地2026.10达31GWh/年，2027H1扩至50GWh/年；截至Q3订单超3GWh（含法国ENGIE 800MWp+500MWh）；COP31愿景升级为“全球领先的光储科技公司”。（出处：隆基官网/新华网）
+3. 机构预测（非事实）：华创证券(12.4)预测26-28E净利-53.90/13.34/40.84亿元（目标价13.47元）；10家一致预期27E均值18.79亿元。
+4. 分析推断与风险：主业承压下借BC渠道捆绑储能，“不做电芯”短期享0.38元/Wh降价红利；2026-11张海濛、廖宇等高管离职，VPP推进节奏需跟踪。`;
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(txt).then(() => showToast('已复制精简调研摘要，可直接粘贴到微信/飞书群！'));
+  } else {
+    showToast('当前环境不支持自动复制，请使用右上角“导出 PDF 分享”。');
+  }
+}
+function filterNews(cat, btn) {
+  btn.parentElement.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#news-table tbody tr').forEach(tr => {
+    tr.style.display = (cat === 'all' || tr.dataset.cat === cat) ? '' : 'none';
+  });
+}
+function filterSrc() {
+  const q = document.getElementById('src-search').value.toLowerCase();
+  document.querySelectorAll('#src-table tbody tr').forEach(tr => {
+    tr.style.display = tr.innerText.toLowerCase().includes(q) ? '' : 'none';
+  });
+}
+function calcESS() {
+  const gwh = parseFloat(document.getElementById('rng-gwh').value);
+  const price = parseFloat(document.getElementById('rng-price').value);
+  const gm = parseFloat(document.getElementById('rng-gm').value);
+  document.getElementById('lbl-gwh').innerText = gwh.toFixed(1) + ' GWh';
+  document.getElementById('lbl-price').innerText = price.toFixed(2) + ' 元/Wh';
+  document.getElementById('lbl-gm').innerText = gm.toFixed(1) + ' %';
+  const rev = gwh * 10 * price;
+  const gp = rev * (gm / 100);
+  const pct = (rev / 438.64) * 100;
+  document.getElementById('res-rev').innerText = rev.toFixed(2) + ' 亿元';
+  document.getElementById('res-gp').innerText = gp.toFixed(2) + ' 亿元';
+  document.getElementById('res-pct').innerText = pct.toFixed(1) + ' %';
+}
+calcESS();
+
+const DEFAULT_DRIVE_URL = 'https://drive.google.com/file/d/1wCAz1IHAazHlq1egnQm3pDEZHXi-NwJO/view?usp=drivesdk';
+function openFeishuModal() {
+  const cur = window.location.href;
+  const isPublic = cur.startsWith('https://') || (cur.startsWith('http://') && !cur.includes('localhost') && !cur.includes('127.0.0.1'));
+  document.getElementById('fs-share-url').value = isPublic ? cur : DEFAULT_DRIVE_URL;
+  document.getElementById('fs-status').innerText = '';
+  document.getElementById('feishu-modal').classList.add('open');
+}
+function closeFeishuModal() {
+  document.getElementById('feishu-modal').classList.remove('open');
+}
+function copyFeishuMsg() {
+  const url = document.getElementById('fs-share-url').value.trim() || DEFAULT_DRIVE_URL;
+  const msg = `📊 【隆基绿能（601012.SH）储能业务深度调研看板｜全数据溯源版】\n` +
+    `• 财报事实：2026Q1-Q3营收438.64亿、净利-47.13亿；Q3单季净亏收窄41.66%且经营现金流转正；H1末货币资金超486亿。\n` +
+    `• 储能事实：控股精控能源更名隆基精控；苏州基地31→50GWh/年；截至Q3订单超3GWh（含ENGIE 800MWp+500MWh）。\n` +
+    `• 在线看板链接：${url}`;
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(msg).then(() => {
+      showToast('已复制飞书分享消息（含链接），可直接粘贴到飞书群！');
+      closeFeishuModal();
+    });
+  } else {
+    document.getElementById('fs-status').innerText = '当前浏览器不支持自动复制，请手动复制上方链接。';
+  }
+}
+async function feishuSign(ts, secret) {
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey('raw', enc.encode(ts + '\n' + secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const sig = await crypto.subtle.sign('HMAC', key, new Uint8Array(0));
+  return btoa(String.fromCharCode(...new Uint8Array(sig)));
+}
+async function sendToFeishuWebhook() {
+  const webhook = document.getElementById('fs-webhook').value.trim();
+  const secret = document.getElementById('fs-secret').value.trim();
+  const url = document.getElementById('fs-share-url').value.trim() || DEFAULT_DRIVE_URL;
+  const statusEl = document.getElementById('fs-status');
+  if (!webhook) { statusEl.innerText = '请填写飞书群机器人 Webhook 地址。'; return; }
+  statusEl.innerText = '正在推送到飞书群...';
+  const payload = {
+    msg_type: 'interactive',
+    card: {
+      header: { template: 'blue', title: { tag: 'plain_text', content: '📊 隆基绿能（601012.SH）储能业务深度调研交互看板' } },
+      elements: [
+        { tag: 'div', text: { tag: 'lark_md', content: '**客观事实**：2026Q1-Q3营收438.64亿（Q3环比减亏41.66%，经营现金流转正）；H1末现金超486亿；储能订单超3GWh，苏州基地31→50GWh/年。' } },
+        { tag: 'action', actions: [{ tag: 'button', text: { tag: 'plain_text', content: '🔗 打开在线调研看板' }, type: 'primary', url: url }] }
+      ]
+    }
+  };
+  if (secret && window.crypto && crypto.subtle) {
+    const ts = Math.floor(Date.now() / 1000).toString();
+    payload.timestamp = ts;
+    payload.sign = await feishuSign(ts, secret);
+  }
+  try {
+    const res = await fetch(webhook, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+    const data = await res.json();
+    if (data.code === 0 || data.StatusCode === 0) {
+      statusEl.innerHTML = '<span style="color:#166534;font-weight:700;">✅ 推送成功！请前往飞书群查看。</span>';
+    } else {
+      statusEl.innerHTML = `<span style="color:#C00000;">推送返回错误：${data.msg || JSON.stringify(data)}</span>`;
+    }
+  } catch (err) {
+    statusEl.innerHTML = '<span style="color:#B45309;">⚠️ 浏览器跨域(CORS)限制无法直连飞书接口，请点击右侧「📋 复制带链接的飞书分享消息」直接粘贴到飞书群！</span>';
+  }
+}
+</script>
+</body>
+</html>
